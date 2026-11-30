@@ -1,12 +1,12 @@
 # Time-resolved geometric shadows of axially perturbed charged dilaton black holes
 
-Reference plotting code for the paper **Time-resolved geometric shadows of axially perturbed charged dilaton black holes** will be released in this repository.
+Reference code accompanying the paper **Time-resolved geometric shadows of axially perturbed charged dilaton black holes** will be released in this repository.
 
 **Author:** Al Rey Villagracia  
 **Affiliation:** Department of Physics, De La Salle University, Manila, Philippines 0922  
 **Email:** al.villagracia@dlsu.edu.ph
 
-The public release will evaluate the final equations reported in the paper using the stated parameters and reproduce the associated published figures. It will not include the complete private research-development implementation unless an additional computational step is scientifically required to reproduce a published result.
+The release will provide the software, parameter definitions, reproduction instructions, and numerical checks associated with the calculations and figures reported in the paper.
 
 ## Citation
 
