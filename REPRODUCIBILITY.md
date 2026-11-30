@@ -1,29 +1,40 @@
 # Reproducibility
 
-## Purpose
+This document defines the reproducibility record for the public software associated with **Time-resolved geometric shadows of axially perturbed charged dilaton black holes**.
 
-This repository will provide a compact public reference implementation for evaluating the model defined in the paper and reproducing the principal numerical results designated for public verification.
+## Reproduction record
 
-## Current state
+For each result designated for public reproduction, the released software will record:
 
-The repository is scaffolded only. No scientific implementation or publication values have yet been certified for release.
+1. the corresponding result, figure, table, or benchmark in the paper;
+2. the exact command or script used to reproduce it;
+3. all required model parameters and numerical settings;
+4. the expected machine-readable output;
+5. the numerical tolerance used for comparison;
+6. the software version and Git commit SHA.
 
-## Release gate
+## Verification
 
-Before the first archival release, the public package must:
+A public result is considered reproduced when the documented command is executed in the stated software environment and the resulting value or data product agrees with the archived reference output within the specified tolerance.
 
-1. implement the equations and observables required for the designated principal results;
-2. declare all numerical parameters, conventions, and tolerances used by the public calculations;
-3. map each designated paper result to a deterministic reproduction command;
-4. include expected machine-readable outputs;
-5. pass the public validation tests in a clean environment;
-6. reproduce the publication values within the stated tolerances;
-7. pass a clean-export audit for secrets, private paths, restricted data, internal identifiers, and unintended private code;
-8. record the exact Git commit SHA and tagged release;
-9. archive that verified release in a DOI-minting repository.
+Numerical tolerances are stated explicitly for each released calculation. They are not inferred from plotting precision or rounded values shown in the paper.
 
-## Public and private boundary
+## Software environment
 
-The public package must be scientifically sufficient for the published claims it is designated to reproduce. It does not need to expose performance-only optimizations, exploratory research branches, unpublished extensions, or internal diagnostics that are unnecessary for those results.
+The supported environment is recorded in `environment.yml`. Additional dependency constraints required by a released calculation will be documented with that release.
 
-If a private algorithm is required for a central published claim, the public reference package must independently reproduce that result or expose enough of the required method for independent verification.
+## Reference outputs
+
+Small reference outputs used for numerical comparison are stored under `reference/`. These files provide machine-readable targets for automated tests and independent reproduction.
+
+## Versioning and archival record
+
+Each verified software release will be identified by:
+
+- a Git release tag;
+- the exact Git commit SHA;
+- the associated software version;
+- the archived release DOI;
+- the reproduction commands and tolerances applicable to that version.
+
+The version-specific archived release is the software record associated with the corresponding paper version.
