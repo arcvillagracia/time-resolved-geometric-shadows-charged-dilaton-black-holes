@@ -1,51 +1,19 @@
 # Reproducibility
 
-This repository provides the reference calculations associated with **Time-resolved geometric shadows of axially perturbed charged dilaton black holes**.
+Run `python reproduce_figures.py --figure all`. The seven output filenames are `figure_1` through `figure_7`.
 
-## Result-to-equation map
+| Figure | Calculation and input |
+|---|---|
+| 1 | Future capture-boundary response on the three radial grids; absolute coarse/fine and medium/fine differences evaluated at the same 32 angles. |
+| 2 | First-order observer screen, Eq. (79): direction cosines from the evaluated fine-grid critical-angle response at t/M=20; remove its dipole for the recentered shape. |
+| 3 | Time-angle grid of the computed medium-grid past critical-angle response (8 times, 32 angles); nearest-cell display, no interpolated measurements. |
+| 4 | Pointing dipole and Fermi-Walker pointing, intrinsic shape norm from Eq. (71) using the medium-grid Fourier coefficients. |
+| 5 | Eqs. (81)-(86): optically thin spherical free-fall intensity, logarithmic critical completion, circular Gaussian radial convolution and ridge search. |
+| 6 | Evaluated first-order ridge coefficients and norms for the separatrix, source-Doppler and complete transfer models; sensitivity to excluded critical bands. |
+| 7 | Stationary finite-optical-depth transfer and Gaussian convolution; evaluated first-order ridge coefficients and critical-band sensitivity for the reported opacity amplitudes. |
 
-| Paper output | Public calculation | Paper equations / values |
-|---|---|---|
-| Observer-plane critical curve | stationary circle, observer-frame curve, recentered intrinsic curve | Eqs. (58), (79), Table III fine-grid coefficients |
-| Pointing and intrinsic-shape diagnostic | |A1| and S_shape at selected published times | Eq. (71), Table III |
-| Stationary radiative profile | optically thin intensity near the critical curve | Eqs. (81)-(84) |
-| Gaussian-resolution response | convolved radial profile, resolved image, ridge displacement | Eqs. (85)-(86) |
+`reference/evaluated_quantities.json` contains the numerical inputs for the time-dependent figures. These are deterministic outputs of the model in the paper, not independently measured data. They are supplied to reproduce the figure-level transformations; regenerating the time-dependent inputs requires the field, ray and transfer calculations described in Methods.
 
-## Commands
+The stationary model uses M=1, Q/M=0.8, a=1, observer radius 12M, spherical free-fall emissivity proportional to r^-2, and circular Gaussian PSF. The stationary evaluator uses 192 Gauss-Legendre nodes, side-specific logarithmic completion matched at relative critical offset 1e-4, and the stated resolution ratios. The finite-depth calculation uses the reported opacity amplitudes and 900 radial segments with separate spline integration on the two sides of the critical radius. The grid and normalization are explicit in the source.
 
-Generate all supported outputs:
-
-```bash
-python reproduce_figures.py --figure all
-```
-
-Generate one calculation group:
-
-```bash
-python reproduce_figures.py --figure 5
-```
-
-Run the numerical checks:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## Numerical checks
-
-For (M=1), (Q/M=0.8), (a=1), and (r_o/M=12), the reference tests verify:
-
-- (r_{m ph}/M=2.87474277112);
-- (b_c/M=4.59486313761);
-- (alpha_c=0.36746889731) rad;
-- (ho_c=0.35925445989);
-- (kappa M^2=0.43232208823);
-- (C_{log}=0.02986516404).
-
-The finite-resolution calculation reproduces the reported outward ridge displacement across the five stated FWHM-to-diameter ratios. The calculated fractional biases are recorded in `reference/fig05_ridge_biases.csv`.
-
-The scripts use deterministic quadrature and sampling. No network access or runtime downloads are required.
-
-## Output
-
-By default, outputs are written under `output/`. Numerical reference values are stored under `reference/`.
+Run `python -m unittest discover -s tests -v` for checks. The stationary ridge biases at the five resolutions are approximately 1.13%, 2.12%, 3.89%, 8.28%, 13.99%.
