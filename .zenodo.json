@@ -1,0 +1,20 @@
+{
+  "title": "Time-resolved geometric shadows of axially perturbed charged dilaton black holes",
+  "version": "1.0.0",
+  "description": "Reference software associated with the calculations and figures reported in the paper Time-resolved geometric shadows of axially perturbed charged dilaton black holes.",
+  "creators": [
+    {
+      "name": "Villagracia, Al Rey",
+      "affiliation": "Department of Physics, De La Salle University, Manila, Philippines 0922"
+    }
+  ],
+  "license": "bsd-3-clause",
+  "keywords": [
+    "general relativity",
+    "black holes",
+    "Einstein-Maxwell-dilaton",
+    "black hole shadows",
+    "radiative transfer",
+    "research software"
+  ]
+}
