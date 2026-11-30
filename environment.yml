@@ -1,0 +1,5 @@
+name: p3b-paper-reproduction
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
