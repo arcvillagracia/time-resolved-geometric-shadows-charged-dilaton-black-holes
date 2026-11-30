@@ -1,18 +1,51 @@
 # Reproducibility
 
-This repository supports reproduction of the calculations and figures reported in **Time-resolved geometric shadows of axially perturbed charged dilaton black holes**.
+This repository provides the reference calculations associated with **Time-resolved geometric shadows of axially perturbed charged dilaton black holes**.
 
-For each released result, the reproducibility record will identify:
+## Result-to-equation map
 
-1. the corresponding equation, result, figure, table, or benchmark in the paper;
-2. the required parameters, constants, units, conventions, and numerical domain;
-3. the numerical evaluation and sampling settings;
-4. any branch choice, normalization, interpolation, smoothing, cutoff, or post-processing used;
-5. the exact reproduction command;
-6. the expected output;
-7. representative numerical checks or limiting-case checks supported by the paper;
-8. the software version, Git commit SHA, and archived DOI.
+| Paper output | Public calculation | Paper equations / values |
+|---|---|---|
+| Observer-plane critical curve | stationary circle, observer-frame curve, recentered intrinsic curve | Eqs. (58), (79), Table III fine-grid coefficients |
+| Pointing and intrinsic-shape diagnostic | |A1| and S_shape at selected published times | Eq. (71), Table III |
+| Stationary radiative profile | optically thin intensity near the critical curve | Eqs. (81)-(84) |
+| Gaussian-resolution response | convolved radial profile, resolved image, ridge displacement | Eqs. (85)-(86) |
 
-The released code will generate the reported outputs from the documented equations and declared inputs rather than relying on undocumented final numerical values.
+## Commands
 
-If a reported result requires an additional computational step beyond direct evaluation of a published equation, that step must be included or otherwise documented before the result is described as reproducible.
+Generate all supported outputs:
+
+```bash
+python reproduce_figures.py --figure all
+```
+
+Generate one calculation group:
+
+```bash
+python reproduce_figures.py --figure 5
+```
+
+Run the numerical checks:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Numerical checks
+
+For (M=1), (Q/M=0.8), (a=1), and (r_o/M=12), the reference tests verify:
+
+- (r_{m ph}/M=2.87474277112);
+- (b_c/M=4.59486313761);
+- (alpha_c=0.36746889731) rad;
+- (ho_c=0.35925445989);
+- (kappa M^2=0.43232208823);
+- (C_{log}=0.02986516404).
+
+The finite-resolution calculation reproduces the reported outward ridge displacement across the five stated FWHM-to-diameter ratios. The calculated fractional biases are recorded in `reference/fig05_ridge_biases.csv`.
+
+The scripts use deterministic quadrature and sampling. No network access or runtime downloads are required.
+
+## Output
+
+By default, outputs are written under `output/`. Numerical reference values are stored under `reference/`.
