@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the archived release associated with the paper."
+title: "Time-resolved geometric shadows of axially perturbed charged dilaton black holes"
+type: software
+authors:
+  - family-names: "Villagracia"
+    given-names: "Al Rey"
+    email: "al.villagracia@dlsu.edu.ph"
+    affiliation: "Department of Physics, De La Salle University, Manila, Philippines 0922"
+repository-code: "https://github.com/arcvillagracia/time-resolved-geometric-shadows-charged-dilaton-black-holes"
+license: "BSD-3-Clause"
+keywords:
+  - "general-relativity"
+  - "black-holes"
+  - "einstein-maxwell-dilaton"
+  - "black-hole-shadows"
+  - "scientific-computing"
